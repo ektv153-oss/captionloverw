@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Caption lover — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--bg:#fffdf7;--bg2:#fff6e6;--card:#fff;--tx:#14110d;--mu:#5b564d;--ln:#e8e2d4;--o1:#f8c012;--o2:#f97316;--g:#16a34a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0c09;--bg2:#17130d;--card:#1a1610;--tx:#fbf6ea;--mu:#b4ab98;--ln:#2f2819}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',system-ui,sans-serif;line-height:1.6}
+svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w{max-width:760px;margin:auto;padding:16px}
+.og{background:linear-gradient(90deg,var(--o1),var(--o2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.top h1{font-size:22px}
+.card{background:var(--card);border:1.5px solid var(--ln);border-radius:22px;padding:18px;margin-bottom:16px}
+h2{font-size:18px;margin-bottom:10px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,textarea{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--ln);background:var(--bg);color:var(--tx);font:500 16px 'Hind Siliguri',sans-serif}
+input:focus,textarea:focus{outline:0;border-color:var(--o2)}
+textarea{min-height:130px;resize:vertical}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font:700 15px 'Hind Siliguri',sans-serif;cursor:pointer;color:#14110d;background:linear-gradient(90deg,var(--o1),var(--o2))}
+.b:disabled{opacity:.6;cursor:wait}
+.b.s{background:var(--bg);border:2px solid var(--ln);color:var(--tx);padding:8px 16px;font-size:14px}
+.b.r{background:#fee2e2;color:#b91c1c;border:2px solid #fecaca;padding:8px 16px;font-size:14px}
+.b.g{background:#fff;color:#14110d;border:2px solid var(--ln);width:100%;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mu{color:var(--mu);font-size:14px}
+.st{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.st div{background:var(--card);border:1.5px solid var(--ln);border-radius:18px;padding:14px}
+.st b{display:block;font-size:26px}
+.it{border:1.5px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:10px}
+.it p{margin-bottom:4px;font-size:16px}
+.tg{font-size:12.5px;font-weight:700;color:var(--o2);background:#fff1de;border:1px solid #fdd2a0;border-radius:99px;padding:2px 10px}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translate(-50%,30px);opacity:0;z-index:50;background:#14110d;color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;transition:.3s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.e{background:#b91c1c}
+.hint{background:var(--bg2);border:1.5px dashed var(--ln);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--mu);margin-top:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="g" viewBox="0 0 24 24"><path d="M21 12.2c0-.7-.1-1.300-.2-1.900H12v3.600h5.100a4.400 4.400 0 0 1-1.900 2.900v2.400h3.100c1.800-1.700 2.700-4.100 2.700-7z" fill="#4285f4" stroke="none"/><path d="M12 21.500c2.600 0 4.700-.9 6.300-2.300l-3.100-2.400c-.9.600-1.900.9-3.200.9-2.400 0-4.500-1.600-5.200-3.800H3.600v2.500A9.500 9.500 0 0 0 12 21.500z" fill="#34a853" stroke="none"/><path d="M6.800 14c-.2-.6-.3-1.200-.3-2s.1-1.400.3-2V7.500H3.600a9.500 9.500 0 0 0 0 9z" fill="#fbbc05" stroke="none"/><path d="M12 6.200c1.400 0 2.600.5 3.600 1.400l2.700-2.700A9.500 9.500 0 0 0 3.600 7.500L6.800 10c.7-2.200 2.800-3.800 5.200-3.800z" fill="#ea4335" stroke="none"/></symbol>
+<symbol id="cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.400 15a1.700 1.700 0 0 0 .3 1.800l.1.100a2 2 0 1 1-2.800 2.800l-.1-.1a1.700 1.700 0 0 0-1.800-.3 1.700 1.700 0 0 0-1 1.500V21a2 2 0 1 1-4 0v-.1a1.700 1.700 0 0 0-1.100-1.500 1.700 1.700 0 0 0-1.800.3l-.1.1a2 2 0 1 1-2.800-2.800l.1-.1a1.700 1.700 0 0 0 .3-1.800 1.700 1.700 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.1a1.700 1.700 0 0 0 1.500-1.100 1.700 1.700 0 0 0-.3-1.800l-.1-.1a2 2 0 1 1 2.800-2.800l.1.100a1.700 1.700 0 0 0 1.800.3H9a1.700 1.700 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.1a1.700 1.700 0 0 0 1 1.500 1.700 1.700 0 0 0 1.800-.3l.1-.1a2 2 0 1 1 2.800 2.800l-.1.100a1.700 1.700 0 0 0-.3 1.800V9a1.700 1.700 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.1a1.700 1.700 0 0 0-1.500 1z"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</defs></svg>
+<div class="w">
+  <div class="top"><h1>Caption <span class="og">lover</span> Admin</h1>
+    <div class="row hide" id="bar"><a class="b s" id="viewSite" target="_blank" rel="noopener"><svg class="i"><use href="#ext"/></svg>সাইট</a><button class="b s" id="setBtn"><svg class="i"><use href="#cog"/></svg></button><button class="b s" id="outBtn"><svg class="i"><use href="#out"/></svg>লগআউট</button></div></div>
+
+  <!-- সেটিংস -->
+  <div class="card hide" id="setup">
+    <h2>প্রথমবার সেটআপ</h2>
+    <label>Google OAuth Client ID</label><input id="cid" placeholder="123456-abc.apps.googleusercontent.com" autocomplete="off">
+    <label>আপনার Blogger সাইটের লিঙ্ক</label><input id="burl" placeholder="https://yourblog.blogspot.com" autocomplete="off">
+    <p style="margin-top:14px"><button class="b" id="saveSet">সেভ করুন</button></p>
+    <div class="hint">Client ID কীভাবে পাবেন তার ধাপ আলাদা গাইডে দেওয়া আছে। এই তথ্য শুধু আপনার ব্রাউজারে সেভ থাকে।</div>
+  </div>
+
+  <!-- লগইন -->
+  <div class="card hide" id="login" style="text-align:center">
+    <h2>অ্যাডমিন লগইন</h2>
+    <p class="mu" style="margin-bottom:14px">যে Google অ্যাকাউন্টে Blogger ব্লগ আছে সেটা দিয়ে লগইন করুন।</p>
+    <button class="b g" id="gBtn"><svg class="i" style="width:22px;height:22px"><use href="#g"/></svg>Google দিয়ে লগইন</button>
+  </div>
+
+  <!-- ড্যাশবোর্ড -->
+  <div id="dash" class="hide">
+    <div class="st"><div><b id="nPosts">0</b><span class="mu">লোড করা পোস্ট</span></div><div><b id="nCaps">0</b><span class="mu">ক্যাপশন</span></div></div>
+
+    <div class="card">
+      <h2 id="fTitle">নতুন ক্যাপশন যোগ করুন</h2>
+      <label>ক্যাটাগরি (Label)</label>
+      <input id="fCat" list="cl" placeholder="যেমন: ভালোবাসা" autocomplete="off"><datalist id="cl"></datalist>
+      <label>ক্যাপশন — প্রতি লাইনে একটি করে</label>
+      <textarea id="fText" placeholder="একটি ক্যাপশন প্রতি লাইনে লিখুন..."></textarea>
+      <p class="row" style="margin-top:14px"><button class="b" id="fSave"><svg class="i"><use href="#plus"/></svg><span id="fBtnT">পাবলিশ করুন</span></button><button class="b s hide" id="fCancel">বাতিল</button></p>
+      <div class="hint">একবারে অনেকগুলো লাইন দিলে সেগুলো একটি পোস্টে যাবে এবং সাইটে আলাদা আলাদা কার্ড হিসেবে দেখাবে।</div>
+    </div>
+
+    <div class="card">
+      <h2>সব পোস্ট</h2>
+      <div class="row" style="margin-bottom:12px"><input id="sq" placeholder="খুঁজুন..." style="flex:2;min-width:140px"><input id="sl" list="cl" placeholder="ক্যাটাগরি" style="flex:1;min-width:110px"></div>
+      <div id="list"></div>
+      <p style="text-align:center;margin-top:8px"><button class="b s hide" id="more">আরও লোড করুন</button></p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="ts"></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var API="https://www.googleapis.com/blogger/v3/";
+var S={cid:localStorage.getItem("cl_cid")||"",url:localStorage.getItem("cl_url")||"",blog:localStorage.getItem("cl_blogid")||""};
+var token="",client=null,posts=[],next="",editId=null;
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function toast(m,e){var t=$("ts");t.textContent=m;t.className="toast on"+(e?" e":"");clearTimeout(toast.h);toast.h=setTimeout(function(){t.className="toast"},2600)}
+function show(id,v){$(id).classList[v?"remove":"add"]("hide")}
+function lines(html){
+  var t=(html||"").replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|li|h[1-6])>/gi,"\n");
+  var d=new DOMParser().parseFromString(t,"text/html");
+  return (d.body.textContent||"").split("\n").map(function(x){return x.replace(/\u00a0/g," ").trim()}).filter(Boolean);
+}
+function api(path,o){
+  o=o||{};var h={Authorization:"Bearer "+token};if(o.b)h["Content-Type"]="application/json";
+  return fetch(API+path,{method:o.m||"GET",headers:h,body:o.b?JSON.stringify(o.b):undefined}).then(function(r){
+    if(r.status===401){token="";view();throw new Error("সেশন শেষ। আবার লগইন করুন।")}
+    return r.text().then(function(t){var j=t?JSON.parse(t):{};if(!r.ok)throw new Error((j.error&&j.error.message)||("এরর "+r.status));return j});
+  });
+}
+
+function view(){
+  var ready=S.cid&&S.url;
+  show("setup",!ready||$("setup").dataset.open==="1");
+  show("login",ready&&!token);
+  show("dash",ready&&!!token);
+  show("bar",!!ready);
+  $("viewSite").href=S.url||"#";
+  show("outBtn",!!token);
+}
+function initGoogle(){
+  if(!S.cid||client)return;
+  if(!window.google||!google.accounts){setTimeout(initGoogle,300);return}
+  client=google.accounts.oauth2.initTokenClient({
+    client_id:S.cid,scope:"https://www.googleapis.com/auth/blogger",
+    callback:function(r){if(r&&r.access_token){token=r.access_token;boot()}else toast("লগইন ব্যর্থ হয়েছে",1)},
+    error_callback:function(){toast("লগইন বাতিল বা ব্যর্থ",1)}
+  });
+}
+function boot(){
+  view();
+  var p=S.blog?Promise.resolve({id:S.blog}):api("blogs/byurl?url="+encodeURIComponent(S.url.replace(/\/?$/,"/")));
+  p.then(function(b){
+    S.blog=b.id;localStorage.setItem("cl_blogid",b.id);
+    posts=[];next="";return load();
+  }).catch(function(e){S.blog="";localStorage.removeItem("cl_blogid");toast(e.message,1)});
+}
+function load(){
+  var q="blogs/"+S.blog+"/posts?maxResults=30&fetchBodies=true&fetchImages=false&status=live&orderBy=published"+(next?"&pageToken="+encodeURIComponent(next):"");
+  return api(q).then(function(j){posts=posts.concat(j.items||[]);next=j.nextPageToken||"";render()});
+}
+function render(){
+  var q=$("sq").value.trim(),l=$("sl").value.trim();
+  var labels={},caps=0;
+  posts.forEach(function(p){(p.labels||[]).forEach(function(x){labels[x]=1});caps+=lines(p.content).length});
+  $("cl").innerHTML=Object.keys(labels).map(function(x){return '<option value="'+esc(x)+'">'}).join("");
+  $("nPosts").textContent=posts.length;$("nCaps").textContent=caps;
+  var L=posts.filter(function(p){
+    var t=lines(p.content).join(" ")+" "+(p.title||"");
+    return (!q||t.indexOf(q)>-1)&&(!l||(p.labels||[]).indexOf(l)>-1);
+  });
+  $("list").innerHTML=L.length?L.map(function(p){
+    var ls=lines(p.content);if(!ls.length&&p.title)ls=[p.title];
+    var pv=ls.slice(0,3).map(function(x){return "<p>"+esc(x)+"</p>"}).join("")+(ls.length>3?'<p class="mu">+ আরও '+(ls.length-3)+" টি...</p>":"");
+    var d=(p.published||"").slice(0,10);
+    return '<div class="it">'+pv+'<div class="row" style="margin-top:8px"><span class="tg">'+esc((p.labels||[])[0]||"লেবেল নেই")+'</span><span class="mu">'+ls.length+' টি · '+d+'</span><span style="flex:1"></span><button class="b s" data-e="'+esc(p.id)+'">এডিট</button><button class="b r" data-d="'+esc(p.id)+'">ডিলিট</button></div></div>';
+  }).join(""):'<p class="mu">কোনো পোস্ট পাওয়া যায়নি।</p>';
+  show("more",!!next);
+}
+function resetForm(){editId=null;$("fTitle").textContent="নতুন ক্যাপশন যোগ করুন";$("fBtnT").textContent="পাবলিশ করুন";$("fText").value="";show("fCancel",false)}
+function html(ls){return ls.map(function(x){return "<p>"+esc(x)+"</p>"}).join("")}
+function save(){
+  var cat=$("fCat").value.trim(),ls=$("fText").value.split("\n").map(function(x){return x.trim()}).filter(Boolean);
+  if(!cat)return toast("ক্যাটাগরি লিখুন",1);
+  if(!ls.length)return toast("ক্যাপশন লিখুন",1);
+  var title=ls[0].length>70?ls[0].slice(0,70)+"…":ls[0];
+  var body={kind:"blogger#post",title:title,content:html(ls),labels:[cat]};
+  var btn=$("fSave");btn.disabled=true;
+  var req=editId?api("blogs/"+S.blog+"/posts/"+editId,{m:"PATCH",b:body}):api("blogs/"+S.blog+"/posts?isDraft=false",{m:"POST",b:body});
+  req.then(function(){
+    toast(editId?"আপডেট হয়েছে ✓":ls.length+" টি ক্যাপশন পাবলিশ হয়েছে ✓");
+    resetForm();posts=[];next="";return load();
+  }).catch(function(e){toast(e.message,1)}).then(function(){btn.disabled=false});
+}
+$("fSave").onclick=save;
+$("fCancel").onclick=resetForm;
+$("list").onclick=function(e){
+  var ed=e.target.closest("[data-e]"),de=e.target.closest("[data-d]");
+  if(ed){
+    var p=posts.filter(function(x){return x.id===ed.getAttribute("data-e")})[0];if(!p)return;
+    var ls=lines(p.content);if(!ls.length&&p.title)ls=[p.title];
+    editId=p.id;$("fCat").value=(p.labels||[])[0]||"";$("fText").value=ls.join("\n");
+    $("fTitle").textContent="এডিট করুন";$("fBtnT").textContent="সেভ করুন";show("fCancel",true);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  if(de&&confirm("এই পোস্টটি (এবং এর সব ক্যাপশন) ডিলিট করবেন?")){
+    api("blogs/"+S.blog+"/posts/"+de.getAttribute("data-d"),{m:"DELETE"}).then(function(){
+      posts=posts.filter(function(x){return x.id!==de.getAttribute("data-d")});render();toast("ডিলিট হয়েছে ✓");
+    }).catch(function(x){toast(x.message,1)});
+  }
+};
+$("more").onclick=function(){load().catch(function(e){toast(e.message,1)})};
+$("sq").oninput=render;$("sl").oninput=render;
+$("gBtn").onclick=function(){initGoogle();if(!client)return toast("Google লোড হচ্ছে, একটু অপেক্ষা করুন",1);client.requestAccessToken()};
+$("outBtn").onclick=function(){try{google.accounts.oauth2.revoke(token)}catch(e){}token="";posts=[];view()};
+$("setBtn").onclick=function(){$("cid").value=S.cid;$("burl").value=S.url;$("setup").dataset.open="1";view()};
+$("saveSet").onclick=function(){
+  var c=$("cid").value.trim(),u=$("burl").value.trim();
+  if(!/\.apps\.googleusercontent\.com$/.test(c))return toast("সঠিক Client ID দিন",1);
+  if(!/^https?:\/\//.test(u))return toast("ব্লগের পূর্ণ লিঙ্ক দিন (https://...)",1);
+  S.cid=c;S.url=u;S.blog="";localStorage.setItem("cl_cid",c);localStorage.setItem("cl_url",u);localStorage.removeItem("cl_blogid");
+  client=null;$("setup").dataset.open="0";view();initGoogle();toast("সেভ হয়েছে ✓");
+};
+view();initGoogle();
+})();
+</script>
+</body>
+</html>
